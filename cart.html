@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookHaven - Cart</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+        <div class="logo-container">
+            <img src="assets/images/logo.png" alt="Book Haven Logo" class="logo">
+            <h1>Book Haven</h1>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="books.html">Books</a>
+            <a href="recommendations.html">Recommendations</a>
+            <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+            <a id="historyLink" href="clientHistory.html">Purchase History</a>
+            <a href="#" id="loginLink">Login</a>
+            <a href="#" id="signupLink">Signup</a>
+            <a href="#" id="logoutLink" style="display: none;">Logout</a>
+            <span id="userName" style="display: none;"></span>
+        </nav>
+    </header>
+  <!-- <nav class="navbar">
+    <div class="logo">BookHaven</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="books.html">Books</a></li>
+      <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+      <li id="userSection">
+        <span id="userName" style="display: none;"></span>
+        <a href="#" id="loginLink">Login</a>
+        <a href="#" id="signupLink">Signup</a>
+        <a href="#" id="logoutLink" style="display: none;">Logout</a>
+      </li>
+    </ul>
+  </nav> -->
+
+  <section class="cart-section">
+    <h1>Your Cart</h1>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total">
+      <h2>Total: <span id="cartTotal">$0.00</span></h2>
+      <button class="cta-button" id="checkout">Checkout</button>
+    </div>
+  </section>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content">
+      <span class="close-button">&times;</span>
+      <div class="modal-body">
+        <h2 id="paymentTitle">Select Payment Method</h2>
+        <button class="cta-button payment-option" id="momoPayment">Pay with MoMo</button>
+        <button class="cta-button payment-option" id="blockchainPayment">Pay with Blockchain</button>
+        <form id="paymentForm" style="display: none;"></form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Acknowledgment Modal -->
+  <div class="modal" id="paymentAckModal">
+    <div class="modal-content">
+      <span class="close-button">&times;</span>
+      <div class="modal-body">
+        <h2>Payment Confirmation</h2>
+        <p id="paymentAckMessage"></p>
+        <button class="cta-button" id="ackOkButton">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <span class="close-button">&times;</span>
+      <div class="modal-body">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <label for="loginEmail">Email:</label>
+          <input type="email" id="loginEmail" placeholder="Enter email" required>
+          <label for="loginPassword">Password:</label>
+          <input type="password" id="loginPassword" placeholder="Enter password" required>
+          <button type="submit" class="cta-button">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div class="modal" id="signupModal">
+    <div class="modal-content">
+      <span class="close-button">&times;</span>
+      <div class="modal-body">
+        <h2>Signup</h2>
+        <form id="signupForm">
+          <label for="signupName">Full Name:</label>
+          <input type="text" id="signupName" placeholder="Enter full name" required>
+          <label for="signupEmail">Email:</label>
+          <input type="email" id="signupEmail" placeholder="Enter email" required>
+          <label for="signupPhone">Phone Number:</label>
+          <input type="text" id="signupPhone" placeholder="Enter phone number" required>
+          <label for="signupPassword">Password:</label>
+          <input type="password" id="signupPassword" placeholder="Enter password" required>
+          <button type="submit" class="cta-button">Signup</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="loading" id="loading">Loading...</div>
+  <footer>
+    <p>&copy; 2025 BookHaven. All rights reserved.</p>
+  </footer> -->
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

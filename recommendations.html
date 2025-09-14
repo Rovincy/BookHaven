@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Haven - Recommendations</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="assets/images/logo.png" alt="Book Haven Logo" class="logo">
+            <h1>Book Haven</h1>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="books.html">Books</a>
+            <a href="recommendations.html">Recommendations</a>
+            <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+            <a id="historyLink" href="clientHistory.html">Purchase History</a>
+            <a href="#" id="loginLink">Login</a>
+            <a href="#" id="signupLink">Signup</a>
+            <a href="#" id="logoutLink" style="display: none;">Logout</a>
+            <span id="userName" style="display: none;"></span>
+        </nav>
+    </header>
+
+    <main>
+        <section class="recommendations">
+            <h2>Recommended Books</h2>
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+            </select>
+            <div id="recommendedBooks" class="book-grid"></div>
+        </section>
+    </main>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <label for="loginEmail">Email:</label>
+                <input type="email" id="loginEmail" required>
+                <label for="loginPassword">Password:</label>
+                <input type="password" id="loginPassword" required>
+                <button type="submit" class="cta-button">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Signup</h2>
+            <form id="signupForm">
+                <label for="signupName">Name:</label>
+                <input type="text" id="signupName" required>
+                <label for="signupEmail">Email:</label>
+                <input type="email" id="signupEmail" required>
+                <label for="signupPhone">Phone:</label>
+                <input type="text" id="signupPhone" required>
+                <label for="signupPassword">Password:</label>
+                <input type="password" id="signupPassword" required>
+                <button type="submit" class="cta-button">Signup</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="quantityModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="quantityBookTitle"></h2>
+            <p id="quantityBookCategory"></p>
+            <p id="quantityBookPrice"></p>
+            <label for="quantityInput">Quantity:</label>
+            <input type="number" id="quantityInput" min="1" value="1">
+            <button id="confirmAddToCart" class="cta-button">Add to Cart</button>
+        </div>
+    </div>
+
+    <div id="loading" class="loading" style="display: none;">Loading...</div>
+
+    <footer>
+        <p>&copy; 2025 Book Haven. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
